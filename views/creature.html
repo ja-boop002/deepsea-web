@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creature — DeepSea</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">🌊 DeepSea</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <span id="authLinks"></span>
+        </div>
+    </nav>
+
+    <div class="creature-detail" id="creatureDetail">
+        <a href="/" class="back-btn">← Back to all creatures</a>
+        <div class="creature-hero">
+            <img id="creatureImg" src="" alt="" class="creature-detail-img">
+            <h1 id="creatureName">Loading...</h1>
+            <span class="depth-badge" id="creatureDepth"></span>
+        </div>
+
+        <div class="creature-info">
+            <div class="creature-section">
+                <h3>🌊 Overview</h3>
+                <p id="creatureDesc"></p>
+            </div>
+            <div class="creature-section">
+                <h3>🔬 Behavior & Survival</h3>
+                <p id="creatureBehavior"></p>
+            </div>
+            <div class="creature-section">
+                <h3>⚠️ Threat Level & Status</h3>
+                <p id="creatureThreat"></p>
+            </div>
+            <div class="creature-facts">
+                <h3>🔹 Quick Facts</h3>
+                <div id="creatureFactsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🌊 Deep Sea Explorer — Dive into the unknown</p>
+        <p style="font-size:0.75rem; margin-top:8px; opacity:0.6;">Images sourced from Google Images for educational purposes.</p>
+    </footer>
+
+    <script>
+        const creatures = {
+            'anglerfish': {
+                name: 'Anglerfish',
+                img: '/images/anglerfish.jpg',
+                depth: '1000–4000m depth',
+                desc: 'The anglerfish is one of the most nightmarish predators lurking in the pitch-black depths of the ocean. Named for their distinctive fishing-rod-like appendage called an esca, these creatures have evolved over millions of years to thrive in one of Earth\'s most hostile environments — the midnight and abyssal zones, where no sunlight ever reaches.',
+                behavior: 'The anglerfish is an ambush predator. It dangles its glowing lure to attract curious prey, then strikes with lightning speed, swallowing animals up to twice its own size whole. Its stomach can expand dramatically to accommodate large meals — a critical adaptation in an environment where food is scarce. Female anglerfish are the fearsome hunters; males are tiny and exist only to mate, permanently fusing to the female\'s body and sharing her bloodstream.',
+                threat: 'Anglerfish are not endangered and face few natural predators due to their extreme depth. However, deep-sea trawling poses an indirect threat to their habitat. They are rarely seen alive — most specimens are discovered washed ashore or caught accidentally in deep-sea fishing nets.',
+                facts: ['Can expand stomach to swallow prey twice their size', 'Males fuse permanently to the female\'s body to mate', 'The glowing lure contains bioluminescent bacteria', 'Can survive in near-freezing temperatures', 'Over 200 species of anglerfish exist worldwide']
+            },
+            'giant-squid': {
+                name: 'Giant Squid',
+                img: '/images/giantsquid.jpg',
+                depth: '300–1000m depth',
+                desc: 'The giant squid is one of the largest and most mysterious invertebrates on Earth, inspiring centuries of sailor legends about the terrifying Kraken. Growing up to 13 meters long, with eyes the size of dinner plates — the largest of any living animal — the giant squid is a true titan of the deep ocean. Despite its enormous size, it was not photographed alive in its natural habitat until 2004.',
+                behavior: 'Giant squids are aggressive predators that hunt fish and other squid using their two long feeding tentacles lined with sharp-toothed suckers. They are themselves prey for sperm whales — battles between the two leave massive sucker-shaped scars on whale skin. They propel themselves using jet propulsion, expelling water at high speed to move rapidly through the water.',
+                threat: 'Giant squid are not considered endangered, but they are extremely difficult to study due to their depth. Their population is largely unknown. Sperm whales are their primary predator. Climate change and ocean warming may impact their deep-sea habitat in coming decades.',
+                facts: ['Eyes can reach 30cm in diameter — largest of any animal', 'First photographed alive in the wild in 2004', 'Can grow up to 13 meters long', 'Battles with sperm whales leave scars on both animals', 'Has three hearts and blue blood']
+            },
+            'vampire-squid': {
+                name: 'Vampire Squid',
+                img: '/images/vampiresquid.jpg',
+                depth: '600–900m depth',
+                desc: 'Despite its terrifying name — Vampyroteuthis infernalis, meaning "vampire squid from hell" — the vampire squid is a gentle, slow-moving creature that feeds on dead organic matter drifting down from above. It is a living fossil, the sole surviving member of its own ancient order, occupying a unique position between octopuses and squids. It has survived virtually unchanged for millions of years.',
+                behavior: 'The vampire squid lives in the oxygen minimum zone — a layer of water so low in oxygen that most animals cannot survive there. This is its greatest defense: predators simply cannot follow it. When threatened, it can turn itself inside out, covering itself with its spiky-looking cloak to appear larger and more dangerous. It feeds passively on marine snow — particles of dead organisms, fecal matter, and organic debris that drift down from the surface.',
+                threat: 'The vampire squid faces little threat from predators due to its oxygen minimum zone habitat. It is not commercially fished and is not considered endangered. However, expanding oxygen minimum zones due to climate change and ocean deoxygenation could actually benefit or destabilize their habitat.',
+                facts: ['Lives in waters with as little as 3% oxygen saturation', 'Can turn itself inside out as a defense mechanism', 'Feeds on "marine snow" — dead organic particles', 'Is neither a true squid nor octopus — its own ancient order', 'Can live for over 8 years — unusually long for a cephalopod']
+            },
+            'goblin-shark': {
+                name: 'Goblin Shark',
+                img: '/images/goblinshark.jpg',
+                depth: '270–1300m depth',
+                desc: 'The goblin shark is one of the most alien-looking creatures in the ocean — a rare, deep-sea shark often called a living fossil due to its ancient lineage dating back 125 million years. Its most iconic feature is its highly protrusible jaw, which it can launch forward from its head with terrifying speed to snap up prey. Its soft, pinkish body glows faintly because blood vessels are visible beneath its translucent skin.',
+                behavior: 'The goblin shark is a slow-moving ambush predator that relies on electroreceptors in its elongated snout to detect the electrical fields of nearby prey in complete darkness. When prey is close enough, it launches its jaw outward in a slingshot motion, a method called slingshot feeding — one of the fastest jaw movements of any shark. It feeds mainly on fish, squid, and crustaceans.',
+                threat: 'Goblin sharks are extremely rare and are only encountered accidentally in deep-sea fishing. They are listed as Least Concern by the IUCN but their deep-sea habitat makes population assessment very difficult. Only a few hundred specimens have ever been recorded by scientists.',
+                facts: ['Jaw can launch forward outside its head to catch prey', 'Pink color comes from visible blood vessels under translucent skin', 'Lineage dates back 125 million years', 'Only a few hundred specimens ever recorded', 'Electroreceptors in snout detect electrical fields of prey']
+            },
+            'barreleye-fish': {
+                name: 'Barreleye Fish',
+                img: '/images/barreleyefish.jpg',
+                depth: '400–2500m depth',
+                desc: 'The barreleye fish, also known as Macropinna microstoma, is one of the ocean\'s most bizarre and fascinating creatures. It has a completely transparent, fluid-filled head through which its bright green, barrel-shaped eyes can be seen rotating. For decades, scientists thought the two dark spots on its face were eyes — they are actually nostrils. The real eyes are the glowing green tubes inside the dome, capable of looking straight upward to spot prey silhouettes against faint surface light.',
+                behavior: 'The barreleye uses its remarkable rotating eyes to scan upward for the silhouettes of small fish and jellyfish against the faint light filtering down from above. It often hovers motionless in the water, eyes pointed upward, waiting for prey to pass overhead. It is believed to steal food from siphonophores — large colonial jellyfish — by picking off trapped organisms without triggering their stinging cells.',
+                threat: 'The barreleye fish is extremely fragile and poorly understood. Most specimens brought to the surface die immediately and their transparent heads collapse, making them difficult to study. They are not fished commercially and are not considered endangered, but their secretive deep-sea lifestyle means very little is known about their population.',
+                facts: ['Transparent fluid-filled head is unique among all vertebrates', 'The "eyes on its face" are actually nostrils', 'Real eyes rotate inside the dome to look upward', 'Believed to steal food from siphonophore jellyfish', 'Extremely fragile — dome collapses when brought to surface']
+            },
+            'bioluminescent-jellyfish': {
+                name: 'Bioluminescent Jellyfish',
+                img: '/images/bioluminiscentjellyfish.jpg',
+                depth: '200–1000m depth',
+                desc: 'Bioluminescent jellyfish are among the most ethereal and ancient creatures on Earth, drifting through the dark ocean like living lanterns. They have existed for over 500 million years — predating dinosaurs, trees, and even many forms of complex life. Despite having no brain, no heart, no bones, and no blood, they are remarkably successful predators and survivors. Their ghostly glow is produced by chemical reactions within their cells.',
+                behavior: 'Bioluminescent jellyfish use their light for multiple purposes: to startle or confuse predators, to attract prey, and potentially to communicate. Some species flash bright blue or green light when disturbed, creating a dazzling display to disorient attackers. They drift passively with ocean currents, trailing long venomous tentacles that paralyze small fish, plankton, and crustaceans on contact. Some species, like Turritopsis dohrnii, are considered biologically immortal — reverting to their juvenile polyp stage when stressed.',
+                threat: 'Jellyfish populations are actually increasing globally, partly due to climate change, ocean warming, and overfishing of their predators. Some species are invasive. While not endangered, their proliferation can disrupt marine ecosystems. Leatherback sea turtles, ocean sunfish, and some seabirds are among their few natural predators.',
+                facts: ['Have existed for over 500 million years', 'Some species are considered biologically immortal', 'No brain, heart, bones, or blood', 'Bioluminescence produced by chemical reactions in cells', 'Populations are actually growing globally due to climate change']
+            }
+        };
+
+        const id = window.location.pathname.split('/').pop();
+        const creature = creatures[id];
+
+        if (creature) {
+            document.title = creature.name + ' — DeepSea';
+            document.getElementById('creatureImg').src = creature.img;
+            document.getElementById('creatureImg').alt = creature.name;
+            document.getElementById('creatureName').textContent = creature.name;
+            document.getElementById('creatureDepth').textContent = creature.depth;
+            document.getElementById('creatureDesc').textContent = creature.desc;
+            document.getElementById('creatureBehavior').textContent = creature.behavior;
+            document.getElementById('creatureThreat').textContent = creature.threat;
+            const factsDiv = document.getElementById('creatureFactsList');
+            creature.facts.forEach(fact => {
+                const p = document.createElement('p');
+                p.textContent = '🔹 ' + fact;
+                factsDiv.appendChild(p);
+            });
+        }
+
+        fetch('/api/session').then(r => r.json()).then(data => {
+            const authLinks = document.getElementById('authLinks');
+            if (data.user) {
+                authLinks.innerHTML = `<a href="/profile">Profile</a> <a href="/logout">Logout</a>`;
+            } else {
+                authLinks.innerHTML = `<a href="/login">Login</a> <a href="/register">Register</a>`;
+            }
+        });
+    </script>
+</body>
+</html>

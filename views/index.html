@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Sea Creatures</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">🌊 DeepSea</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <span id="authLinks"></span>
+        </div>
+    </nav>
+
+    <div class="quote-banner">
+        <p>"The sea, once it casts its spell, holds one in its net of wonder forever." — Jacques Cousteau</p>
+    </div>
+
+    <main class="container">
+        <h1 class="page-title">Creatures of the Deep</h1>
+        <p class="page-subtitle">Explore the mysterious life lurking in the darkest depths of the ocean.</p>
+
+        <div class="creatures-grid">
+            <div class="creature-card">
+                <button class="fav-btn" data-id="anglerfish">🤍</button>
+                <div onclick="location.href='/creature/anglerfish'">
+                    <img src="/images/anglerfish.jpg" alt="Anglerfish" class="creature-img">
+                    <h2>Anglerfish</h2>
+                    <p>Lures prey with its bioluminescent appendage in total darkness.</p>
+                    <span class="depth-badge">1000–4000m depth</span>
+                </div>
+            </div>
+            <div class="creature-card">
+                <button class="fav-btn" data-id="giant-squid">🤍</button>
+                <div onclick="location.href='/creature/giant-squid'">
+                    <img src="/images/giantsquid.jpg" alt="Giant Squid" class="creature-img">
+                    <h2>Giant Squid</h2>
+                    <p>One of the largest invertebrates on Earth, rarely seen alive.</p>
+                    <span class="depth-badge">300–1000m depth</span>
+                </div>
+            </div>
+            <div class="creature-card">
+                <button class="fav-btn" data-id="vampire-squid">🤍</button>
+                <div onclick="location.href='/creature/vampire-squid'">
+                    <img src="/images/vampiresquid.jpg" alt="Vampire Squid" class="creature-img">
+                    <h2>Vampire Squid</h2>
+                    <p>Neither squid nor octopus — a living fossil from the deep.</p>
+                    <span class="depth-badge">600–900m depth</span>
+                </div>
+            </div>
+            <div class="creature-card">
+                <button class="fav-btn" data-id="goblin-shark">🤍</button>
+                <div onclick="location.href='/creature/goblin-shark'">
+                    <img src="/images/goblinshark.jpg" alt="Goblin Shark" class="creature-img">
+                    <h2>Goblin Shark</h2>
+                    <p>An ancient shark with a jaw that launches forward to catch prey.</p>
+                    <span class="depth-badge">270–1300m depth</span>
+                </div>
+            </div>
+            <div class="creature-card">
+                <button class="fav-btn" data-id="barreleye-fish">🤍</button>
+                <div onclick="location.href='/creature/barreleye-fish'">
+                    <img src="/images/barreleyefish.jpg" alt="Barreleye Fish" class="creature-img">
+                    <h2>Barreleye Fish</h2>
+                    <p>Has a transparent head with barrel-shaped eyes that rotate upward.</p>
+                    <span class="depth-badge">400–2500m depth</span>
+                </div>
+            </div>
+            <div class="creature-card">
+                <button class="fav-btn" data-id="bioluminescent-jellyfish">🤍</button>
+                <div onclick="location.href='/creature/bioluminescent-jellyfish'">
+                    <img src="/images/bioluminiscentjellyfish.jpg" alt="Bioluminescent Jellyfish" class="creature-img">
+                    <h2>Bioluminescent Jellyfish</h2>
+                    <p>Drifts through the abyss glowing with eerie, ethereal light.</p>
+                    <span class="depth-badge">200–1000m depth</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="coming-soon">
+            <h2>🔭 Coming Soon</h2>
+            <p>More creatures from the abyss are being discovered...</p>
+            <div class="coming-soon-cards">
+                <div class="soon-card">🐙 Dumbo Octopus</div>
+                <div class="soon-card">🐟 Viperfish</div>
+                <div class="soon-card">🦐 Mantis Shrimp</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>🌊 Deep Sea Explorer — Dive into the unknown</p>
+        <p style="font-size:0.75rem; margin-top:8px; opacity:0.6;">Images sourced from Google Images for educational purposes.</p>
+    </footer>
+
+    <script>
+        // Load session + favorites
+        let myFavorites = [];
+
+        fetch('/api/session').then(r => r.json()).then(data => {
+            const authLinks = document.getElementById('authLinks');
+            if (data.user) {
+                authLinks.innerHTML = `<a href="/profile">Profile</a> <a href="/logout">Logout</a>`;
+            } else {
+                authLinks.innerHTML = `<a href="/login">Login</a> <a href="/register">Register</a>`;
+            }
+        });
+
+        fetch('/api/favorites').then(r => r.json()).then(data => {
+            myFavorites = data.favorites || [];
+            updateHearts();
+        });
+
+        function updateHearts() {
+            document.querySelectorAll('.fav-btn').forEach(btn => {
+                const id = btn.dataset.id;
+                btn.textContent = myFavorites.includes(id) ? '❤️' : '🤍';
+            });
+        }
+
+        document.querySelectorAll('.fav-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const id = btn.dataset.id;
+                const res = await fetch('/api/favorites', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ creature: id })
+                });
+                const data = await res.json();
+                if (data.error) {
+                    window.location.href = '/login';
+                    return;
+                }
+                myFavorites = data.favorites;
+                updateHearts();
+            });
+        });
+    </script>
+</body>
+</html>

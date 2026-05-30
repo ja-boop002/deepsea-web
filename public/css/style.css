@@ -1,0 +1,464 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #020b18;
+    color: #c9e8f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(2, 11, 24, 0.9);
+    border-bottom: 1px solid #0a3a5c;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #4fc3f7;
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    color: #90caf9;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #4fc3f7;
+}
+
+/* QUOTE BANNER */
+.quote-banner {
+    background: linear-gradient(135deg, #020b18, #0a1628);
+    border-bottom: 1px solid #0a3a5c;
+    padding: 20px 40px;
+    text-align: center;
+}
+
+.quote-banner p {
+    color: #4fc3f7;
+    font-style: italic;
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    color: #4fc3f7;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+}
+
+.page-subtitle {
+    text-align: center;
+    color: #7ab8d4;
+    margin-bottom: 50px;
+    font-size: 1.05rem;
+}
+
+/* CREATURE CARDS */
+.creatures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    margin-bottom: 80px;
+}
+
+.creature-card {
+    background: linear-gradient(145deg, #041525, #071e30);
+    border: 1px solid #0a3a5c;
+    border-radius: 16px;
+    padding: 32px 24px;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.creature-card:hover {
+    transform: translateY(-8px);
+    border-color: #4fc3f7;
+    box-shadow: 0 12px 40px rgba(79, 195, 247, 0.15);
+}
+
+.creature-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+}
+
+.creature-card h2 {
+    color: #4fc3f7;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.creature-card p {
+    color: #7ab8d4;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.depth-badge {
+    background: rgba(79, 195, 247, 0.1);
+    border: 1px solid #0a3a5c;
+    color: #4fc3f7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* COMING SOON */
+.coming-soon {
+    text-align: center;
+    padding: 60px 20px;
+    border-top: 1px solid #0a3a5c;
+}
+
+.coming-soon h2 {
+    color: #4fc3f7;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.coming-soon p {
+    color: #7ab8d4;
+    margin-bottom: 30px;
+}
+
+.coming-soon-cards {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.soon-card {
+    background: rgba(79, 195, 247, 0.05);
+    border: 1px dashed #0a3a5c;
+    border-radius: 12px;
+    padding: 16px 28px;
+    color: #4a7a94;
+    font-size: 1rem;
+}
+
+/* AUTH PAGES */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    padding: 40px 20px;
+}
+
+.auth-box {
+    background: linear-gradient(145deg, #041525, #071e30);
+    border: 1px solid #0a3a5c;
+    border-radius: 20px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.auth-box h1 {
+    color: #4fc3f7;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: #7ab8d4;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #90caf9;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #020b18;
+    border: 1px solid #0a3a5c;
+    border-radius: 8px;
+    color: #c9e8f5;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #4fc3f7;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0a3a5c, #1565a0);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+.auth-switch {
+    margin-top: 24px;
+    color: #7ab8d4;
+    font-size: 0.9rem;
+}
+
+.auth-switch a {
+    color: #4fc3f7;
+    text-decoration: none;
+}
+
+.error-msg {
+    background: rgba(255, 80, 80, 0.1);
+    border: 1px solid #ff5050;
+    color: #ff8080;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+/* PROFILE */
+.profile-avatar {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #0a3a5c;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    color: #4fc3f7;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #7ab8d4;
+}
+
+/* CREATURE DETAIL */
+.creature-detail {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.back-btn {
+    color: #4fc3f7;
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: inline-block;
+    margin-bottom: 40px;
+    transition: opacity 0.3s;
+}
+
+.back-btn:hover { opacity: 0.7; }
+
+.creature-hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.creature-emoji-large {
+    font-size: 6rem;
+    margin-bottom: 20px;
+}
+
+.creature-hero h1 {
+    color: #4fc3f7;
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.creature-info p {
+    color: #a0c8e0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.creature-facts {
+    background: rgba(79, 195, 247, 0.05);
+    border: 1px solid #0a3a5c;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.creature-facts p {
+    margin-bottom: 12px;
+    color: #7ab8d4;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #0a3a5c;
+    color: #4a7a94;
+    font-size: 0.9rem;
+}
+
+.creature-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.creature-detail-img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    border: 1px solid #0a3a5c;
+}
+
+.creature-section {
+    margin-bottom: 28px;
+}
+
+.creature-section h3 {
+    color: #4fc3f7;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.creature-section p {
+    color: #a0c8e0;
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+.creature-facts h3 {
+    color: #4fc3f7;
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+}
+
+.favorites-section {
+    margin-top: 28px;
+    text-align: left;
+    width: 100%;
+}
+
+.favorites-section h3 {
+    color: #4fc3f7;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.fav-card {
+    background: rgba(79, 195, 247, 0.05);
+    border: 1px solid #0a3a5c;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.fav-card:hover {
+    border-color: #4fc3f7;
+}
+
+.fav-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.fav-card p {
+    color: #4fc3f7;
+    font-size: 0.75rem;
+}
+
+.no-favs {
+    color: #4a7a94;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 20px;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.creature-card {
+    position: relative;
+}

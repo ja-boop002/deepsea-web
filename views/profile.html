@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — DeepSea</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">🌊 DeepSea</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-box profile-box">
+            <div class="profile-avatar">🧑‍🚀</div>
+            <h1 id="profileUsername">Loading...</h1>
+            <p class="auth-subtitle">Welcome back, deep sea explorer!</p>
+
+            <div class="profile-stats">
+                <div class="stat">
+                    <span class="stat-number" id="favCount">0</span>
+                    <span class="stat-label">Favorites</span>
+                </div>
+            </div>
+
+            <div class="favorites-section" id="favoritesSection">
+                <h3>❤️ Your Favorite Creatures</h3>
+                <div class="favorites-grid" id="favoritesGrid">
+                    <p class="no-favs">You haven't favorited any creatures yet! Go explore and click 🤍 on your favorites.</p>
+                </div>
+            </div>
+
+            <a href="/logout" class="btn-primary" style="display:inline-block; margin-top: 24px;">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        const creatureNames = {
+            'anglerfish': { name: 'Anglerfish', img: '/images/anglerfish.jpg' },
+            'giant-squid': { name: 'Giant Squid', img: '/images/giantsquid.jpg' },
+            'vampire-squid': { name: 'Vampire Squid', img: '/images/vampiresquid.jpg' },
+            'goblin-shark': { name: 'Goblin Shark', img: '/images/goblinshark.jpg' },
+            'barreleye-fish': { name: 'Barreleye Fish', img: '/images/barreleyefish.jpg' },
+            'bioluminescent-jellyfish': { name: 'Bioluminescent Jellyfish', img: '/images/bioluminiscentjellyfish.jpg' }
+        };
+
+        fetch('/api/session').then(r => r.json()).then(data => {
+            if (!data.user) {
+                window.location.href = '/login';
+            } else {
+                document.getElementById('profileUsername').textContent = '👤 ' + data.user.username;
+            }
+        });
+
+        fetch('/api/favorites').then(r => r.json()).then(data => {
+            const favs = data.favorites || [];
+            document.getElementById('favCount').textContent = favs.length;
+
+            const grid = document.getElementById('favoritesGrid');
+            if (favs.length === 0) {
+                grid.innerHTML = '<p class="no-favs">You haven\'t favorited any creatures yet! Go explore and click 🤍 on your favorites.</p>';
+                return;
+            }
+            grid.innerHTML = '';
+            favs.forEach(id => {
+                const c = creatureNames[id];
+                if (!c) return;
+                const card = document.createElement('div');
+                card.className = 'fav-card';
+                card.onclick = () => window.location.href = '/creature/' + id;
+                card.innerHTML = `
+                    <img src="${c.img}" alt="${c.name}">
+                    <p>${c.name}</p>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

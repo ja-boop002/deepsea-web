@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — DeepSea</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">🌊 DeepSea</div>
+        <div class="nav-links">
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h1>🐙 Join the Deep</h1>
+            <p class="auth-subtitle">Create an account to explore the abyss.</p>
+
+            <div id="errorMsg" class="error-msg" style="display:none">
+                Username already exists. Try another.
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Choose a username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Choose a password">
+            </div>
+            <button class="btn-primary" onclick="doRegister()">Create Account</button>
+
+            <p class="auth-switch">Already have an account? <a href="/login">Login here</a></p>
+        </div>
+    </div>
+
+    <script>
+        async function doRegister() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const res = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (data.error) {
+                document.getElementById('errorMsg').style.display = 'block';
+            } else {
+                window.location.href = '/login';
+            }
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('error') === 'exists') {
+            document.getElementById('errorMsg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
