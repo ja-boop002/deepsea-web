@@ -39,7 +39,7 @@ A dark-themed web application where users can explore deep sea creatures, read d
 
 **Authentication:** bcrypt + express-session
 
-**Database:** JSON file (users.json)
+**Database:** Database: MongoDB Atlas
 
 **Deployed on:** Render
 
