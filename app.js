@@ -2,47 +2,32 @@ const express = require('express');
 const session = require('express-session');
 const bcrypt = require('bcrypt');
 const path = require('path');
-const fs = require('fs');
+const { MongoClient } = require('mongodb');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// Middleware
-app.use(express.urlencoded({ extended: true }));
+// Replace this with your actual connection string from Notepad
+const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://deepsea:seacreature02@cluster0.0a8piow.mongodb.net/?appName=Cluster0';
+
+let db;
+MongoClient.connect(MONGO_URI).then(client => {
+    db = client.db('deepsea');
+    console.log('Connected to MongoDB!');
+});
+
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
-    secret: 'deepsea-secret-key',
+    secret: 'deepsea-secret',
     resave: false,
     saveUninitialized: false
 }));
 
-// Set view engine
-app.set('view engine', 'html');
-app.engine('html', require('fs').readFile);
-
-// Users storage (simple JSON file)
-const USERS_FILE = './users.json';
-if (!fs.existsSync(USERS_FILE)) {
-    fs.writeFileSync(USERS_FILE, JSON.stringify([]));
-}
-
-function getUsers() {
-    return JSON.parse(fs.readFileSync(USERS_FILE));
-}
-
-function saveUsers(users) {
-    fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
-}
-
-// Routes
 app.get('/', (req, res) => {
     if (!req.session.user) return res.redirect('/login');
     res.sendFile(path.join(__dirname, 'views', 'index.html'));
-});
-
-app.get('/creature/:id', (req, res) => {
-    res.sendFile(path.join(__dirname, 'views', 'creature.html'));
 });
 
 app.get('/login', (req, res) => {
@@ -58,61 +43,60 @@ app.get('/profile', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'profile.html'));
 });
 
+app.get('/creature/:id', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'creature.html'));
+});
+
 app.post('/register', async (req, res) => {
     const { username, password } = req.body;
-    const users = getUsers();
-    if (users.find(u => u.username === username)) {
-        return res.json({ error: 'exists' });
-    }
+    const existing = await db.collection('users').findOne({ username });
+    if (existing) return res.json({ error: 'exists' });
     const hashed = await bcrypt.hash(password, 10);
-    users.push({ username, password: hashed });
-    saveUsers(users);
+    await db.collection('users').insertOne({ username, password: hashed, favorites: [] });
     res.json({ success: true });
 });
 
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
-    const users = getUsers();
-    const user = users.find(u => u.username === username);
-    if (!user || !(await bcrypt.compare(password, user.password))) {
-        return res.json({ error: 'invalid' });
-    }
-    req.session.user = { username };
+    const user = await db.collection('users').findOne({ username });
+    if (!user) return res.json({ error: 'invalid' });
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) return res.json({ error: 'invalid' });
+    req.session.user = { username: user.username };
     res.json({ success: true });
 });
 
 app.get('/logout', (req, res) => {
     req.session.destroy();
-    res.redirect('/');
+    res.redirect('/login');
 });
 
 app.get('/api/session', (req, res) => {
     res.json({ user: req.session.user || null });
 });
 
-app.post('/api/favorites', (req, res) => {
-    if (!req.session.user) return res.status(401).json({ error: 'not logged in' });
-    const { creature } = req.body;
-    const users = getUsers();
-    const user = users.find(u => u.username === req.session.user.username);
-    if (!user.favorites) user.favorites = [];
-    const index = user.favorites.indexOf(creature);
-    if (index === -1) {
-        user.favorites.push(creature);
-    } else {
-        user.favorites.splice(index, 1);
-    }
-    saveUsers(users);
-    res.json({ favorites: user.favorites });
-});
-
-app.get('/api/favorites', (req, res) => {
+app.get('/api/favorites', async (req, res) => {
     if (!req.session.user) return res.json({ favorites: [] });
-    const users = getUsers();
-    const user = users.find(u => u.username === req.session.user.username);
+    const user = await db.collection('users').findOne({ username: req.session.user.username });
     res.json({ favorites: user.favorites || [] });
 });
 
-app.listen(PORT, () => {
-    console.log(`🌊 Deep Sea server running at http://localhost:${PORT}`);
+app.post('/api/favorites', async (req, res) => {
+    if (!req.session.user) return res.status(401).json({ error: 'not logged in' });
+    const { creature } = req.body;
+    const user = await db.collection('users').findOne({ username: req.session.user.username });
+    let favorites = user.favorites || [];
+    const index = favorites.indexOf(creature);
+    if (index === -1) {
+        favorites.push(creature);
+    } else {
+        favorites.splice(index, 1);
+    }
+    await db.collection('users').updateOne(
+        { username: req.session.user.username },
+        { $set: { favorites } }
+    );
+    res.json({ favorites });
 });
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
